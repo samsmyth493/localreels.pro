@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local business prompt picker</title>
+<meta name="claude:search" content="A free tool for small local businesses that builds ready-to-use Claude AI prompts. Pick a type of business and a job such as replying to a review, planning social posts or answering an enquiry, add your details, then copy the prompt or open it in Claude. Dark navy and bright cyan, like a prompt library or template picker.">
+<meta name="description" content="Free Claude AI prompts for local businesses. Pick your trade and a job, such as replying to a review or planning social posts, add your details and copy a ready-to-use prompt.">
+<meta name="theme-color" content="#07162c">
+<link rel="canonical" href="https://www.localreels.pro/prompts/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LocalReels">
+<meta property="og:url" content="https://www.localreels.pro/prompts/">
+<meta property="og:title" content="Free Claude prompts for your local business">
+<meta property="og:description" content="Pick your business and a job, add your details, and copy a ready-to-use prompt into Claude. Free, no sign-up.">
+<meta property="og:image" content="https://www.localreels.pro/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+/* VOICE everyday and practical: a free tool from a beginner-friendly AI course
+   IDEA a job ticket: pick the business, pick the job, get the filled-in slip to hand to Claude
+   PICTURE the live prompt card, large, with the business icon and highlighted gaps still to fill
+   COLOUR LocalReels brand: navy band, cyan for choices and actions, coral for gaps
+   TYPE the site's own Segoe UI stack, heavy titles, calm body
+   LAYOUT laptop: choices left, sticky prompt card right; phone: business, job, prompt, then details */
+:root{color-scheme:light dark;--navy:#07162c;--cyan:#49d9f2;--sky:#53cfff;--coral:#ff987c;--bg:light-dark(#ffffff,#07162c);--pale:light-dark(#f4f7fb,#0a1d36);--ink:light-dark(#172c44,#e6f5ff);--muted:light-dark(#5a6e84,#a9bfd4);--card:light-dark(#ffffff,#0f2a4b);--line:light-dark(#e3eaf2,#1f3d60);--mk:light-dark(#ffe3da,rgba(255,152,124,.2));--mkink:light-dark(#7a2e17,#ffd6c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:radial-gradient(at 78% 18%,#124777 0,transparent 45%),radial-gradient(at 10% 90%,#092c52 0,transparent 42%),linear-gradient(123deg,#06152b 8%,#071e38);color:#fff;padding-top:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,40px)}
+.logo{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.logo b{color:var(--sky);font-weight:800}
+.logo i{font-style:normal;color:var(--cyan);margin-right:6px}
+.navlink{font-size:14px;font-weight:700;color:#c6d8e9;text-decoration:none;padding:10px 0}
+.navlink:hover{color:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:28px}
+.head h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:16ch}
+.head p{margin:0;color:#c6d8e9;max-width:44ch;font-size:17px}
+</style>
+<header class="top band">
+<div class="wrap">
+<nav class="nav" aria-label="LocalReels">
+<a class="logo" href="/"><i>✦</i>Local<b>Reels</b></a>
+<a class="navlink" href="/#inside">The full course →</a>
+</nav>
+<div class="head">
+<h1>Claude prompts for your local business</h1>
+<p>Pick your business and a job, add your details, then copy the prompt into Claude. Free, and no sign-up.</p>
+</div>
+
+<style>
+.tool{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);grid-template-areas:"trade" "task" "out" "det"}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"trade out" "task out" "det out";column-gap:36px;align-items:start}.out{position:sticky;top:16px}}
+.step{margin:0 0 10px;font-size:15px;font-weight:700;color:#dff3ff}
+.step span{color:var(--cyan)}
+.chips{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:11px;border:1px solid rgba(115,196,243,.28);background:rgba(24,87,131,.22);color:#e6f5ff;text-align:left;font-size:14px;font-weight:600;line-height:1.25;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:rgba(115,196,243,.6);background:rgba(24,87,131,.4)}
+.chip[aria-pressed=true]{background:linear-gradient(110deg,#45cfff,#8be5fd);border-color:transparent;color:#06243b}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip .ico{color:var(--cyan)}
+.chip[aria-pressed=true] .ico{color:#06243b}
+.jobs{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.jobs .chip{display:block;padding:10px 14px}
+.jobs .chip small{display:block;font-weight:400;font-size:13px;color:#a9c3d9;margin-top:2px}
+.jobs .chip[aria-pressed=true] small{color:#174565}
+</style>
+<div class="tool">
+<section style="grid-area:trade" aria-labelledby="s1">
+<h2 class="step" id="s1"><span>1</span> Your business</h2>
+<div class="chips" id="trades" role="group" aria-labelledby="s1"></div>
+</section>
+<section style="grid-area:task" aria-labelledby="s2">
+<h2 class="step" id="s2"><span>2</span> The job</h2>
+<div class="chips jobs" id="tasks" role="group" aria-labelledby="s2"></div>
+</section>
+
+<style>
+.det{border:1px solid rgba(115,196,243,.26);border-radius:17px;padding:18px;background:linear-gradient(145deg,rgba(22,73,116,.5),rgba(14,41,75,.6))}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.fld{display:block;margin-top:12px}
+.fld:first-child,.row .fld{margin-top:0}
+.fld span{display:block;font-size:14px;font-weight:600;color:#dff3ff;margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid rgba(160,214,245,.35);background:rgba(4,16,33,.55);color:#fff;font-size:16px}
+.fld textarea{min-height:96px;resize:vertical;line-height:1.45}
+.fld input::placeholder,.fld textarea::placeholder{color:#8aa6bf}
+.fld select option{color:#172c44;background:#fff}
+.note{margin:12px 0 0;font-size:13px;color:#a9c3d9;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.linkbtn{background:none;border:0;padding:8px 0;color:var(--sky);font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<section class="det" style="grid-area:det" aria-labelledby="s3">
+<h2 class="step" id="s3"><span>3</span> Your details <span style="color:#a9c3d9;font-weight:400">(optional)</span></h2>
+<div class="row">
+<label class="fld"><span>Business name</span><input id="f-name" autocomplete="organization" placeholder="e.g. The Corner Café"></label>
+<label class="fld"><span>Town or area</span><input id="f-town" autocomplete="address-level2" placeholder="e.g. Harrogate"></label>
+</div>
+<label class="fld"><span>Tone</span>
+<select id="f-tone">
+<option value="warm and professional">Warm and professional</option>
+<option value="friendly and chatty">Friendly and chatty</option>
+<option value="short and to the point">Short and to the point</option>
+</select></label>
+<label class="fld"><span id="f-dlab">The review</span><textarea id="f-detail" placeholder=""></textarea></label>
+<p class="note">Anything you leave blank stays as a highlighted gap to fill in later. <button class="linkbtn" id="clear" type="button">Clear my details</button></p>
+</section>
+
+<style>
+.out{grid-area:out;background:var(--card);color:var(--ink);border-radius:18px;border:1px solid rgba(115,196,243,.3);box-shadow:0 24px 60px rgba(2,10,24,.35);overflow:hidden}
+.slip{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:2px dashed var(--line)}
+.badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#0d3a63,#07203b);color:var(--cyan)}
+.badge .ico{width:32px;height:32px;stroke-width:1.6}
+.slip h3{font-size:20px;font-weight:800}
+.slip p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.ptxt{margin:0;padding:18px 20px 6px;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.6;max-height:min(58vh,560px);overflow-y:auto}
+.ptxt mark{background:var(--mk);color:var(--mkink);border-radius:4px;padding:0 3px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:11px;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;border:0}
+.btn.p{background:linear-gradient(110deg,#45cfff,#8be5fd);color:#06243b;box-shadow:0 10px 24px rgba(29,177,246,.18)}
+.btn.s{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.s:hover{border-color:var(--sky)}
+.gaps{flex-basis:100%;margin:0;font-size:13px;color:var(--muted)}
+.gaps b{color:var(--mkink);background:var(--mk);border-radius:4px;padding:0 4px}
+.live{position:absolute;left:-9999px}
+</style>
+<section class="out" aria-labelledby="p-title">
+<div class="slip">
+<div class="badge" id="p-ico"></div>
+<div><h3 id="p-title">Café or restaurant</h3><p id="p-job">Reply to a review</p></div>
+</div>
+<pre class="ptxt" id="ptxt" tabindex="0" aria-label="Your prompt"></pre>
+<div class="acts">
+<button class="btn p" id="copy" type="button">Copy prompt</button>
+<a class="btn s" id="open" href="https://claude.ai/new" target="_blank" rel="noopener">Copy and open Claude ↗</a>
+<p class="gaps" id="gaps"></p>
+</div>
+<p class="live" id="live" aria-live="polite"></p>
+</section>
+</div>
+</div>
+</header>
+
+<style>
+.tips{background:var(--pale)}
+.tips h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:22px}
+.tgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tip{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tip h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.tip p{margin:0;color:var(--muted)}
+.tip svg{width:30px;height:30px;color:#1aa6e0;margin-bottom:10px}
+</style>
+<section class="tips band" aria-labelledby="t-h">
+<div class="wrap">
+<h2 id="t-h">Getting a good draft from Claude</h2>
+<div class="tgrid">
+<div class="tip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><h3>Fill the gaps</h3><p>Swap each highlighted gap for your real details, or delete the line if it doesn't apply. The more specific you are, the better the first draft.</p></div>
+<div class="tip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg><h3>Ask for changes</h3><p>Not quite right? Reply with what to change, such as "shorter", "less formal" or "mention free parking". You don't need to start again.</p></div>
+<div class="tip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Check before it goes out</h3><p>Claude can get things wrong. Read every draft and check prices, dates and promises before you post or send it.</p></div>
+</div>
+<style>
+.qt{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;background:light-dark(#fff1ec,#2a1f2a);border:1px solid light-dark(#ffd3c4,#5a3a3a);border-radius:16px;padding:20px 22px}
+.qt svg{width:34px;height:34px;color:light-dark(#d9572f,#ff987c);grid-row:span 3}
+.qt h3{font-size:18px;font-weight:800}
+.qt p{margin:0;max-width:78ch}
+.qt .sm{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:520px){.qt{grid-template-columns:minmax(0,1fr)}.qt svg{grid-row:auto}}
+</style>
+<aside class="qt" aria-labelledby="qt-h">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+<h3 id="qt-h">Quick tip: start from something that already works</h3>
+<p>If you've tried Claude or ChatGPT and got generic answers, start from a working example instead of a blank chat. Use a prompt from this page, or a tool someone else has built and shared, then ask for one change at a time. Make one change per message and save the instructions that work. After a few weeks you'll have your own set of prompts for your business.</p>
+<p class="sm">Claude's new Explore page lets you browse tools other people have shared and make your own copy. It's in beta and isn't available in the UK or EU yet.</p>
+</aside>
+</div>
+</section>
+
+<style>
+.cta{background:linear-gradient(125deg,#0b2746,#07162a);color:#fff}
+.cta .wrap{display:grid;gap:20px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+.cta h2{font-size:clamp(26px,3vw,36px);font-weight:900}
+.cta p{margin:10px 0 0;color:#c6d8e9;max-width:56ch}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;justify-content:flex-start}
+.price strong{font-size:40px;font-weight:900;white-space:nowrap}
+.price small{display:block;color:#a9c3d9;font-size:14px}
+@media(min-width:760px){.price{justify-content:flex-end}}
+</style>
+<section class="cta band" aria-labelledby="c-h">
+<div class="wrap">
+<div>
+<h2 id="c-h">Want more than six jobs?</h2>
+<p>The LocalReels course has 118 ready-to-use business prompts, 20 short video lessons, and templates for writing, marketing and everyday admin. It's built for beginners, with no coding.</p>
+</div>
+<div class="price">
+<div><strong>$27</strong><small>One-time payment, no subscription</small></div>
+<a class="btn p" href="/#inside">See what's in the course →</a>
+</div>
+</div>
+</section>
+
+<style>
+.foot{background:var(--bg);font-size:13px;color:var(--muted);padding-block:22px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
+</style>
+<footer class="foot band">
+<div class="wrap">
+<span>© LocalReels</span>
+<span>Claude is a separate service and isn't included.</span>
+<span>We don't collect what you type. Your business name, town and tone are remembered only in this browser.</span>
+<span>Questions: <a href="mailto:hi@localreels.pro">hi@localreels.pro</a></span>
+</div>
+</footer>
+
+<script>
+{
+const ICON={
+cafe:'<path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M3 21.5h16"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/>',
+salon:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.6 20 18M8.5 16.4 20 6"/>',
+trades:'<path d="M11 5.5 14.5 2 20 7.5 16.5 11z"/><path d="M13.5 8.5 4.3 17.7a1.6 1.6 0 0 0 2.2 2.2l9.2-9.2"/>',
+cleaning:'<path d="M7 11h7v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M9 11V8h3v3"/><path d="M8 8V4h6l2 2h-2"/><path d="M18.5 4h.01M20.5 6.5h.01M18.5 9h.01"/>',
+fitness:'<path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+shop:'<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+stay:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',
+pets:'<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14" cy="6.5" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3.2-5 5.2a2.4 2.4 0 0 0 3 2.3c.7-.2 1.3-.4 2-.4s1.3.2 2 .4a2.4 2.4 0 0 0 3-2.3c0-2-2-5.2-5-5.2z"/>'
+};
+const TR=[
+{id:"cafe",label:"Café or restaurant",noun:"café",customers:"locals, families and people who work nearby",offer:"breakfasts, lunches, coffee, cakes and specials",slow:"on weekday afternoons and Monday mornings",season:"the January lull, school holidays, bank holidays and Christmas bookings",review:"the food, the service, waiting times and the atmosphere",enquiry:"someone asking about a table for 12 on a Saturday lunchtime",faqs:"booking, dietary needs and allergens, dogs, parking and opening hours"},
+{id:"salon",label:"Hair or beauty salon",noun:"salon",customers:"regular clients, brides-to-be and people booking a treat",offer:"cuts, colour, treatments and gift vouchers",slow:"on Tuesday and Wednesday mornings",season:"wedding and prom season, Christmas parties, Mother's Day and the quiet weeks after New Year",review:"the result, their stylist, timekeeping and price",enquiry:"a bride asking about a trial and hair for four bridesmaids",faqs:"booking and deposits, patch tests, cancellations, prices and parking"},
+{id:"trades",label:"Plumber, electrician or builder",noun:"[plumbing / electrical / building] business",customers:"homeowners, landlords and small businesses",offer:"repairs, installations, emergency call-outs and bigger projects",slow:"in January and February, and in gaps between bigger jobs",season:"heating checks before winter, frozen pipes, spring renovation projects and landlord safety checks",review:"the quality of the work, tidiness, timekeeping and price",enquiry:"a homeowner asking for a quote to replace a bathroom",faqs:"quotes and call-out charges, guarantees, certification and insurance, how soon we can come out and how to pay"},
+{id:"cleaning",label:"Cleaning service",noun:"cleaning business",customers:"busy households, landlords, holiday-let owners and small offices",offer:"regular cleans, deep cleans, end-of-tenancy cleans and office cleaning",slow:"after Christmas and over the summer holidays, when regular clients go away",season:"spring cleaning, the summer end-of-tenancy rush and pre-Christmas deep cleans",review:"how thorough the clean was, reliability, communication and trust in their home",enquiry:"a landlord asking for an end-of-tenancy clean on a three-bed house",faqs:"what's included, whether we bring products, keys and access, insurance and DBS checks, and cancellations"},
+{id:"fitness",label:"Personal trainer or gym",noun:"fitness business",customers:"beginners, busy professionals and people getting back into exercise",offer:"one-to-one sessions, small group classes and online plans",slow:"mid-morning on weekdays and over the summer",season:"New Year goals, getting ready for summer and keeping people going through the winter",review:"their progress, motivation, friendliness and session times",enquiry:"a complete beginner asking which option would suit them",faqs:"prices and packages, what to bring, fitness levels, cancellations and parking"},
+{id:"shop",label:"Independent shop",noun:"independent shop",customers:"local regulars, visitors and people looking for gifts",offer:"[what we sell], gift ideas and seasonal stock",slow:"on weekday mornings and in January and February",season:"Small Business Saturday, Christmas, Mother's Day, Father's Day and local events",review:"the range, prices, staff and the shop itself",enquiry:"a customer asking whether we can order an item in or put one aside",faqs:"opening hours, returns and refunds, gift wrapping, local delivery and click-and-collect"},
+{id:"stay",label:"B&B or holiday let",noun:"[B&B / holiday let]",customers:"couples, families, walkers and business travellers",offer:"rooms, breakfast, local tips and short breaks",slow:"midweek and from November to February",season:"school holidays, bank holiday weekends, local events and festive breaks",review:"cleanliness, comfort, breakfast, the welcome and the location",enquiry:"a family asking about dates and whether dogs are allowed",faqs:"check-in and check-out times, parking, pets, breakfast, cancellations and things to do nearby"},
+{id:"pets",label:"Dog groomer or pet care",noun:"[dog grooming / dog walking / pet sitting] business",customers:"dog owners, busy families and older pet owners",offer:"grooms, baths, nail clips, walks and pet sitting",slow:"midweek and in the weeks after Christmas",season:"summer clips, muddy winter walks, holiday pet sitting and fireworks season",review:"how their pet was treated, the result, communication and reliability",enquiry:"the owner of a nervous rescue dog asking if we can help",faqs:"prices, how long it takes, vaccinations, nervous or older pets, insurance and cancellations"}
+];
+const TK=[
+{id:"review",label:"Reply to a review",hint:"Good or bad, under 90 words",dl:"The review",gap:"[paste the review here]",ph:t=>"Paste the customer's review",
+ tpl:t=>`I run {N}, a ${t.noun} in {T}. Help me reply to this Google review.
+
+The review: {D}
+Star rating: [1 to 5]
+
+Reply to the specific points they mention, such as ${t.review}. Thank them by name if they gave one. If the review is negative, stay calm, acknowledge what went wrong without making excuses, and invite them to contact us directly on [phone or email]. Don't offer refunds or discounts unless I say so.
+
+Tone: {V}, UK English. Keep it under 90 words and give me two versions to choose from.`},
+{id:"social",label:"A week of social posts",hint:"5 captions with photo ideas",dl:"What's happening this week",gap:"[news, offers or events this week]",ph:t=>"New stock, an offer, an event, a new team member…",
+ tpl:t=>`I run {N}, a ${t.noun} in {T}. Most of our customers are ${t.customers}.
+
+Plan 5 posts for Instagram and Facebook for the coming week.
+What's happening this week: {D}
+Other ideas you can use: ${t.offer}, a behind-the-scenes moment, a question customers often ask us, and something local to {T}.
+
+For each post, give me the best day to post it, a caption under 60 words, a simple photo or video idea I can shoot on my phone, and 3 to 5 hashtags including one for {T}.
+
+Tone: {V}, UK English. Don't invent prices, offers or awards.`},
+{id:"profile",label:"Google Business Profile",hint:"Description plus 3 update posts",dl:"What makes you different",gap:"[2 or 3 honest reasons people choose us]",ph:t=>"e.g. family-run for 20 years, open late on Thursdays",
+ tpl:t=>`Write a Google Business Profile description for {N}, a ${t.noun} in {T}.
+
+What we offer: ${t.offer}
+Who we serve: ${t.customers}
+What makes us different: {D}
+
+Keep it under 750 characters, which is Google's limit. Mention {T} naturally, don't stuff in keywords, and don't call us the best unless I've given you a reason to. Then suggest 3 short update posts I could add to the profile this month.
+
+Tone: {V}, UK English.`},
+{id:"enquiry",label:"Answer an enquiry",hint:"A clear reply with a next step",dl:"Their message",gap:"[paste their message here]",ph:t=>"Paste their message, for example " + t.enquiry,
+ tpl:t=>`I run {N}, a ${t.noun} in {T}. Help me reply to a customer enquiry.
+
+Their message: {D}
+What I can offer: [availability, price or next step]
+
+Answer their question first, confirm any details I've given you, ask for anything else I need from them, and end with one clear next step. Don't make up prices, dates or availability. If I haven't given you something, leave a gap in square brackets for me to fill in.
+
+Tone: {V}, UK English. Keep it under 150 words, and add a subject line if it's an email.`},
+{id:"quiet",label:"Fill your quiet times",hint:"5 ideas, easiest first",dl:"Budget and limits",gap:"[roughly how much I can spend, and any limits]",ph:t=>"e.g. about £150, just me and one part-timer",
+ tpl:t=>`I run {N}, a ${t.noun} in {T}. We're usually quietest ${t.slow}.
+
+Suggest 5 practical ways to bring in more customers at those times without relying on big discounts.
+My budget and limits: {D}
+Worth considering: ${t.season}.
+
+For each idea, tell me what it is, who it's for, roughly what it would cost, how I'd promote it (in person, social media, email or local groups) and how I'll know if it worked. Then rank them, starting with the easiest to try this month.
+
+UK English, and keep it practical for a small team.`},
+{id:"faq",label:"Website FAQs",hint:"8 questions in customers' words",dl:"Facts to use",gap:"[opening hours, prices and policies]",ph:t=>"Opening hours, prices, policies, anything customers ask",
+ tpl:t=>`Write a short FAQ section for the website of {N}, a ${t.noun} in {T}.
+
+Cover ${t.faqs}, plus anything else customers often ask.
+Facts to use: {D}
+
+Write 8 questions in the words a customer would use, each with an answer under 50 words. Only use the facts I've given you. Where something's missing, write "to confirm" in square brackets so I can fill it in.
+
+Tone: {V}, UK English.`}
+];
+const KEY="lr-prompt-picker";
+const st={trade:"cafe",task:"review",name:"",town:"",tone:"warm and professional"};
+const det={};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");for(const k of Object.keys(st)){if(typeof s[k]==="string")st[k]=s[k]}}catch(e){}
+const fromHash=()=>{const h=decodeURIComponent((location.hash||"").slice(1));if(TR.some(t=>t.id===h))st.trade=h};
+fromHash();
+if(!TR.some(t=>t.id===st.trade))st.trade="cafe";
+if(!TK.some(t=>t.id===st.task))st.task="review";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg=id=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>`;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const trade=()=>TR.find(t=>t.id===st.trade);
+const task=()=>TK.find(t=>t.id===st.task);
+const prompt=()=>{const t=trade(),k=task();const d=(det[k.id]||"").trim();
+ return k.tpl(t).replaceAll("{N}",st.name.trim()||"[business name]").replaceAll("{T}",st.town.trim()||"[town]").replaceAll("{V}",st.tone).replaceAll("{D}",d||k.gap)};
+$("trades").innerHTML=TR.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="false">${svg(t.id)}<span>${esc(t.label)}</span></button>`).join("");
+$("tasks").innerHTML=TK.map(k=>`<button type="button" class="chip" data-k="${k.id}" aria-pressed="false">${esc(k.label)}<small>${esc(k.hint)}</small></button>`).join("");
+const render=()=>{
+ const t=trade(),k=task(),p=prompt();
+ for(const b of document.querySelectorAll("[data-t]"))b.setAttribute("aria-pressed",String(b.dataset.t===t.id));
+ for(const b of document.querySelectorAll("[data-k]"))b.setAttribute("aria-pressed",String(b.dataset.k===k.id));
+ $("p-ico").innerHTML=svg(t.id);
+ $("p-title").textContent=t.label;
+ $("p-job").textContent=k.label;
+ $("f-dlab").textContent=k.dl;
+ $("f-detail").placeholder=k.ph(t);
+ if(document.activeElement!==$("f-detail"))$("f-detail").value=det[k.id]||"";
+ $("ptxt").innerHTML=esc(p).replace(/\[[^\]\n]+\]/g,m=>`<mark>${m}</mark>`);
+ const n=(p.match(/\[[^\]\n]+\]/g)||[]).length;
+ $("gaps").innerHTML=n?`<b>${n} highlighted ${n===1?"gap":"gaps"}</b> to fill in, here or in Claude before you send it.`:"No gaps left. It's ready to paste into Claude.";
+ $("open").href="https://claude.ai/new?q="+encodeURIComponent(p);
+};
+const say=m=>{$("live").textContent=m};
+const flash=(el,txt)=>{const old=el.dataset.l||el.textContent;el.dataset.l=old;el.textContent=txt;clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent=old},1800)};
+const copy=async()=>{const p=prompt();
+ try{await navigator.clipboard.writeText(p);return true}catch(e){}
+ try{const ta=document.createElement("textarea");ta.value=p;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();if(ok)return true}catch(e){}
+ try{const r=document.createRange();r.selectNodeContents($("ptxt"));const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}
+ return false};
+$("trades").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;st.trade=b.dataset.t;save();render();try{history.replaceState(null,"","#"+st.trade)}catch(err){}});
+$("tasks").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;st.task=b.dataset.k;save();render()});
+$("f-name").addEventListener("input",e=>{st.name=e.target.value;save();render()});
+$("f-town").addEventListener("input",e=>{st.town=e.target.value;save();render()});
+$("f-tone").addEventListener("change",e=>{st.tone=e.target.value;save();render()});
+$("f-detail").addEventListener("input",e=>{det[st.task]=e.target.value;render()});
+$("clear").addEventListener("click",()=>{st.name="";st.town="";st.tone="warm and professional";for(const k in det)delete det[k];$("f-name").value="";$("f-town").value="";$("f-tone").value=st.tone;$("f-detail").value="";save();render();say("Details cleared")});
+$("copy").addEventListener("click",async e=>{const btn=e.currentTarget;const ok=await copy();flash(btn,ok?"Copied ✓":"Press Ctrl+C to copy");say(ok?"Prompt copied":"Prompt selected. Press Ctrl+C or Cmd+C to copy.")});
+$("open").addEventListener("click",()=>{copy();say("Prompt copied. If Claude opens empty, paste it in.")});
+addEventListener("hashchange",()=>{fromHash();save();render()});
+$("f-name").value=st.name;$("f-town").value=st.town;$("f-tone").value=st.tone;
+render();
+}
+</script>
+</body>
+</html>
