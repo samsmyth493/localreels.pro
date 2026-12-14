@@ -56,6 +56,9 @@ button,input,select,textarea{font:inherit}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:28px}
 .head h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:16ch}
 .head p{margin:0;color:#c6d8e9;max-width:44ch;font-size:17px}
+.trust{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.trust li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:100px;border:1px solid rgba(133,204,240,.33);background:rgba(20,67,111,.38);color:#dcf3ff;font-size:13px;font-weight:700;line-height:1.3}
+.trust .ico{width:16px;height:16px;color:var(--cyan);stroke-width:2}
 </style>
 <header class="top band">
 <div class="wrap">
@@ -65,7 +68,11 @@ button,input,select,textarea{font:inherit}
 </nav>
 <div class="head">
 <h1>Claude prompts for your local business</h1>
-<p>Pick your business and a job, add your details, then copy the prompt into Claude. Free, and no sign-up.</p>
+<div><p>Pick your business and a job, add your details, then copy the prompt into Claude. Free, and no sign-up.</p>
+<ul class="trust" aria-label="Security and privacy">
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>SSL encrypted</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>GDPR: nothing you type is collected</li>
+</ul></div>
 </div>
 
 <style>
@@ -225,7 +232,7 @@ button,input,select,textarea{font:inherit}
 <div class="wrap">
 <span>© LocalReels</span>
 <span>Claude is a separate service and isn't included.</span>
-<span>We don't collect what you type. Your business name, town and tone are remembered only in this browser.</span>
+<span>This page uses an SSL-encrypted connection. Under UK GDPR, we don't collect anything you type here: your business name, town and tone are remembered only in this browser. <a href="/#privacy">Privacy details</a></span>
 <span>Questions: <a href="mailto:hi@localreels.pro">hi@localreels.pro</a></span>
 </div>
 </footer>
